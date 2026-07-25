@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ company.company_name }} — Доска вакансий{% endblock %}
+
+{% block content %}
+<div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+  <div class="flex flex-wrap items-center gap-5">
+    {% if company.company_logo %}
+      <img src="{{ company.company_logo.url }}" alt="{{ company.company_name }}" class="h-16 w-16 rounded-xl object-cover ring-1 ring-slate-200">
+    {% else %}
+      <div class="flex h-16 w-16 items-center justify-center rounded-xl bg-indigo-50 text-xl font-bold text-indigo-600">{{ company.company_name|slice:":1" }}</div>
+    {% endif %}
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">{{ company.company_name }}</h1>
+      {% if company.website %}
+        <a href="{{ company.website }}" target="_blank" rel="noopener" class="text-sm text-indigo-600 hover:text-indigo-500">{{ company.website }}</a>
+      {% endif %}
+    </div>
+  </div>
+  {% if company.company_description %}
+    <div class="prose prose-slate mt-6 max-w-none">{{ company.company_description|linebreaks }}</div>
+  {% endif %}
+</div>
+
+<section class="mt-8">
+  <h2 class="text-xl font-semibold text-slate-900">Вакансии компании ({{ vacancies|length }})</h2>
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {% for vacancy in vacancies %}
+      {% include 'vacancies/_vacancy_card.html' %}
+    {% empty %}
+      <p class="col-span-full text-slate-500">У компании пока нет активных вакансий</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

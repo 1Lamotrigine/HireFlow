@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация — Доска вакансий{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-md">
+  <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+    <h1 class="text-2xl font-semibold text-slate-900">Регистрация</h1>
+    <p class="mt-1 text-sm text-slate-500">Создайте аккаунт соискателя или работодателя</p>
+
+    <form method="post" class="mt-6">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+      {% endif %}
+      {% include 'partials/form_fields.html' %}
+      <button type="submit" class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500">
+        Зарегистрироваться
+      </button>
+    </form>
+
+    <p class="mt-6 text-center text-sm text-slate-500">
+      Уже есть аккаунт?
+      <a href="{% url 'accounts:login' %}" class="font-medium text-indigo-600 hover:text-indigo-500">Войти</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var roleSelect = document.getElementById('id_role');
+    var companyWrapper = document.getElementById('field-wrapper-company_name');
+    if (!roleSelect || !companyWrapper) return;
+
+    function syncCompanyField() {
+      companyWrapper.style.display = roleSelect.value === 'employer' ? '' : 'none';
+    }
+
+    roleSelect.addEventListener('change', syncCompanyField);
+    syncCompanyField();
+  })();
+</script>
+{% endblock %}

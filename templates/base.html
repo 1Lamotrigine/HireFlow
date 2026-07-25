@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Доска вакансий и стажировок{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  {# v3-ветка Play CDN (не v4): только она поддерживает и плагины, и tailwind.config одновременно #}
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+</head>
+<body class="flex min-h-full flex-col font-sans text-slate-900 antialiased">
+  <header class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+      <a href="{% url 'vacancies:home' %}" class="flex items-center gap-2 text-lg font-bold text-slate-900">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm text-white">H</span>
+        HireFlow
+      </a>
+      <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium text-slate-600">
+        <a href="{% url 'vacancies:list' %}" class="hover:text-indigo-600">Вакансии</a>
+        {% if user.is_authenticated %}
+          {% if user.candidate_profile %}
+            <a href="{% url 'vacancies:saved_list' %}" class="hover:text-indigo-600">Избранное</a>
+            <a href="{% url 'applications:my_applications' %}" class="hover:text-indigo-600">Мои отклики</a>
+            <a href="{% url 'accounts:candidate_profile' %}" class="hover:text-indigo-600">Профиль</a>
+          {% elif user.employer_profile %}
+            <a href="{% url 'vacancies:employer_list' %}" class="hover:text-indigo-600">Мои вакансии</a>
+            <a href="{% url 'vacancies:employer_create' %}" class="hover:text-indigo-600">+ Вакансия</a>
+            <a href="{% url 'accounts:company_profile' %}" class="hover:text-indigo-600">Компания</a>
+          {% endif %}
+          <form method="post" action="{% url 'accounts:logout' %}" class="inline">
+            {% csrf_token %}
+            <button type="submit" class="hover:text-indigo-600">Выйти</button>
+          </form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="hover:text-indigo-600">Войти</a>
+          <a href="{% url 'accounts:register' %}" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-white transition-colors hover:bg-indigo-500">Регистрация</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+    {% if messages %}
+      <div class="mb-6 space-y-2">
+        {% for message in messages %}
+          <div class="rounded-lg p-4 {% if message.tags == 'success' %}bg-green-50 text-green-800{% elif message.tags == 'warning' %}bg-yellow-50 text-yellow-800{% else %}bg-blue-50 text-blue-800{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-6 text-center text-sm text-slate-400">
+    Доска вакансий и стажировок — учебный проект на vanilla Django
+  </footer>
+</body>
+</html>

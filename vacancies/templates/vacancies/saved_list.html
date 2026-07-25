@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Избранные вакансии{% endblock %}
+
+{% block content %}
+<h1 class="text-xl font-semibold text-slate-900">Избранные вакансии</h1>
+<div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {% for vacancy in vacancies %}
+    {% include 'vacancies/_vacancy_card.html' %}
+  {% empty %}
+    <p class="col-span-full text-slate-500">Вы пока не сохранили ни одной вакансии</p>
+  {% endfor %}
+</div>
+{% endblock %}

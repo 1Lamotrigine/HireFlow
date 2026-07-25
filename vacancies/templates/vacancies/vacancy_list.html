@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Вакансии — Доска вакансий{% endblock %}
+
+{% block content %}
+<div class="flex flex-col gap-8 lg:flex-row">
+  <aside class="shrink-0 lg:w-72">
+    <div class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+      <h2 class="font-semibold text-slate-900">Фильтр</h2>
+      <form method="get" class="mt-4">
+        {% include 'partials/form_fields.html' with form=filter_form %}
+        <button type="submit" class="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-500">Применить</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="flex-1">
+    <h1 class="text-xl font-semibold text-slate-900">Вакансии <span class="font-normal text-slate-400">({{ page_obj.paginator.count }})</span></h1>
+
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {% for vacancy in vacancies %}
+        {% include 'vacancies/_vacancy_card.html' %}
+      {% empty %}
+        <p class="col-span-full text-slate-500">Ничего не найдено — попробуйте изменить фильтр</p>
+      {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+      <nav class="mt-8 flex items-center justify-center gap-2">
+        {% if page_obj.has_previous %}
+          <a href="?{{ querystring }}{% if querystring %}&{% endif %}page={{ page_obj.previous_page_number }}"
+             class="rounded-lg px-3 py-1.5 text-sm ring-1 ring-slate-200 hover:bg-slate-100">← Назад</a>
+        {% endif %}
+        <span class="px-3 py-1.5 text-sm text-slate-500">Стр. {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+          <a href="?{{ querystring }}{% if querystring %}&{% endif %}page={{ page_obj.next_page_number }}"
+             class="rounded-lg px-3 py-1.5 text-sm ring-1 ring-slate-200 hover:bg-slate-100">Вперёд →</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

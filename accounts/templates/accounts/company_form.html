@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль компании{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-xl">
+  <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+    <h1 class="text-xl font-semibold text-slate-900">Профиль компании</h1>
+    <form method="post" enctype="multipart/form-data" class="mt-6">
+      {% csrf_token %}
+      {% include 'partials/form_fields.html' %}
+      <button type="submit" class="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500">Сохранить</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

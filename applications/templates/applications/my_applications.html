@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои отклики{% endblock %}
+
+{% block content %}
+<h1 class="text-xl font-semibold text-slate-900">Мои отклики</h1>
+<div class="mt-6 space-y-3">
+  {% for application in applications %}
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+      <div>
+        <a href="{{ application.vacancy.get_absolute_url }}" class="font-medium text-slate-900 hover:text-indigo-600">{{ application.vacancy.title }}</a>
+        <p class="text-sm text-slate-500">{{ application.vacancy.employer.company_name }} · {{ application.created_at|date:"d.m.Y" }}</p>
+      </div>
+      {% with status=application.status %}
+        <span class="shrink-0 rounded-full px-3 py-1 text-xs font-medium
+          {% if status == 'new' %}bg-blue-50 text-blue-700
+          {% elif status == 'viewed' %}bg-slate-100 text-slate-600
+          {% elif status == 'invitation' %}bg-green-50 text-green-700
+          {% else %}bg-red-50 text-red-700{% endif %}">
+          {{ application.get_status_display }}
+        </span>
+      {% endwith %}
+    </div>
+  {% empty %}
+    <p class="text-slate-500">Вы пока никуда не откликались</p>
+  {% endfor %}
+</div>
+{% endblock %}
